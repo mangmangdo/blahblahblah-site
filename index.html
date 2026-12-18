@@ -112,6 +112,16 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:820px){.exp-cols{grid-template-columns:minmax(0,1fr)}}
 
 /* inquiry */
+/* faq */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-size:19px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:26px;font-weight:300;color:var(--blue);line-height:1;text-shadow:0 0 14px rgba(53,200,255,.6)}
+.faq details[open] summary::after{content:"–";color:var(--pink);text-shadow:0 0 14px rgba(255,46,136,.6)}
+.faq summary:hover{color:#fff}
+.faq .a{padding:0 2px 22px;color:var(--mute);max-width:44em}
+.faq .a p{margin:0 0 .4em;color:var(--ink)}
 .inq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
 @media(max-width:820px){.inq{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px)}
@@ -139,7 +149,7 @@ footer img{height:72px;width:auto}
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.png" alt="blah blah blah logo">blah blah blah</a>
-  <div class="links"><a href="#story">Story</a><a href="#how">How it works</a><a href="#shop">Shop</a><a href="#experience">Experience</a></div>
+  <div class="links"><a href="#story">Story</a><a href="#how">How it works</a><a href="#shop">Shop</a><a href="#experience">Experience</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#inquire">Inquire</a>
 </div></nav>
 
@@ -238,6 +248,19 @@ footer img{height:72px;width:auto}
     </div>
   </div>
 </section>
+
+<section id="faq"><div class="wrap">
+  <h2>Good questions. <span class="blue">Short answers.</span></h2>
+  <p class="ko" style="margin-bottom:28px">자주 묻는 질문</p>
+  <div class="faq">
+    <details><summary>How long until it's ready?</summary><div class="a"><p>Three nights at room temperature. A warmer room brews a little faster, a cooler one a little slower.</p><p class="ko">상온에서 사흘이에요. 방이 따뜻하면 조금 빨리, 서늘하면 조금 천천히 익어요.</p></div></details>
+    <details><summary>What do I need besides the pouch?</summary><div class="a"><p>A sturdy bottle with a lid and drinking water. That's the whole list.</p><p class="ko">뚜껑 있는 튼튼한 병과 마시는 물만 있으면 돼요.</p></div></details>
+    <details><summary>Why shouldn't I seal the bottle?</summary><div class="a"><p>Brewing makes gas. A sealed bottle builds up pressure, so keep the lid open while it brews.</p><p class="ko">발효하면서 가스가 생겨요. 꽉 닫으면 압력이 차니, 익는 동안에는 뚜껑을 열어 두세요.</p></div></details>
+    <details><summary>Is the powder alcoholic?</summary><div class="a"><p>No. The powder contains no alcohol as sold. It turns into a light, low-alcohol drink only after it brews at home. For adults 19+ only.</p><p class="ko">가루 상태에는 알코올이 없어요. 집에서 발효한 뒤에 저도수 음료가 돼요. 만 19세 이상만 즐겨 주세요.</p></div></details>
+    <details><summary>Can I take it home in my luggage?</summary><div class="a"><p>The pouch is light, flat and dry, so it packs easily. Rules for bringing food into each country differ, so check your destination's customs rules before you fly.</p><p class="ko">가볍고 납작한 건조 가루라 짐에 넣기 쉬워요. 다만 나라마다 식품 반입 규정이 달라요. 출국 전에 도착 국가의 세관 규정을 확인해 주세요.</p></div></details>
+    <details><summary>Can I order online?</summary><div class="a"><p>Online orders open soon. Until then, send us an inquiry below and we'll reply by email.</p><p class="ko">온라인 주문은 곧 열려요. 그 전까지는 아래 문의로 보내 주시면 이메일로 답해 드려요.</p></div></details>
+  </div>
+</div></section>
 
 <section id="inquire"><div class="wrap inq">
   <div>
