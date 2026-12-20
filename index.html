@@ -115,6 +115,16 @@ nav .links a:hover{color:var(--ink)}
 .facts b{display:block;margin-bottom:4px}
 .facts p{color:var(--mute);font-size:15px;margin:0}
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.kit>div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+.kit>div.add{border-style:dashed}
+.kit h3{font-size:19px;margin:0 0 2px}
+.kit ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.kit li{display:flex;gap:10px;align-items:baseline}
+.kit li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--pink);transform:translateY(-1px)}
+.kit .add li::before{background:transparent;border:1.5px solid var(--blue)}
+.kit li .ko{display:block;font-size:13.5px}
+@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}}
 
 /* experience */
 .exp{position:relative;isolation:isolate;padding:0}
@@ -202,7 +212,7 @@ footer img{height:72px;width:auto}
 <section class="how" id="how"><div class="wrap">
   <div class="how-head">
     <div><h2>3 steps. 3 nights. <span class="pink">1 jar.</span></h2><p class="ko" style="margin:0">물 붓고, 사흘 두고, 따라 마시면 돼요.</p></div>
-    <a class="btn ghost" href="#video">Watch the 77-second video</a>
+    <a class="btn ghost" href="#video">Watch the 40-second video</a>
   </div>
   <div class="how-grid">
     <figure><img src="img/tools-bottle.jpg" alt="Two clean glass vessels on slate, ready for brewing" loading="lazy"><div class="n b">00</div><h3>Grab a bottle</h3><p>This pouch, a sturdy plastic bottle (1.5 L or bigger) and drinking water. No special gear.</p><p class="ko">키트, 1.5L 이상 단단한 페트병, 생수만 있으면 돼요. 따로 살 도구는 없어요.</p></figure>
@@ -241,6 +251,24 @@ footer img{height:72px;width:auto}
       <span class="note">VAT included · 부가세 포함</span>
       <ul><li>2 brewing pouches (180 g each)</li><li>One to brew now, one to gift</li><li>Recipe cards and QR video</li></ul>
       <a class="btn" href="#inquire" data-pick="Two-pack">Inquire to buy</a>
+    </div>
+  </div>
+  <div class="kit" aria-label="What's in the box and what you add">
+    <div>
+      <h3>In the box</h3><p class="ko" style="margin:0">키트에 들어 있는 것</p>
+      <ul>
+        <li><span>Brewing pouch (180 g)<span class="ko">막걸리 가루 1팩 (180g)</span></span></li>
+        <li><span>Recipe card in English and Korean<span class="ko">영문·국문 레시피 카드</span></span></li>
+        <li><span>QR link to the how-to video<span class="ko">사용법 영상 QR</span></span></li>
+      </ul>
+    </div>
+    <div class="add">
+      <h3>You add</h3><p class="ko" style="margin:0">따로 준비할 것</p>
+      <ul>
+        <li><span>A sturdy plastic bottle, 1.5 L or bigger<span class="ko">1.5L 이상 단단한 페트병</span></span></li>
+        <li><span>Drinking water (amount on the recipe card)<span class="ko">생수 (양은 레시피 카드에 있어요)</span></span></li>
+      </ul>
+      <p class="note" style="margin:12px 0 0">That's all. Bottles and glasses in our photos are not included.<br><span class="ko">이게 전부예요. 사진 속 병과 잔은 키트에 들어 있지 않아요.</span></p>
     </div>
   </div>
   <div class="facts">
