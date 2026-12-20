@@ -299,7 +299,7 @@ footer img{height:72px;width:auto}
     <button class="btn" type="submit">Write my inquiry</button>
     <div id="out" aria-live="polite">
       <pre id="txt"></pre>
-      <div class="row"><button class="btn" type="button" id="copy">Copy message</button><span class="note" id="to" style="align-self:center"></span></div>
+      <div class="row"><a class="btn" id="mail" href="#">Email us · 메일 보내기</a><button class="btn ghost" type="button" id="copy">Copy message</button><span class="note" id="to" style="align-self:center"></span></div>
     </div>
   </form>
 </div></section>
@@ -316,7 +316,7 @@ footer img{height:72px;width:auto}
 
 <script>
 {
-const CONTACT = ''; // put the brand email here, e.g. hello@yourdomain.com
+const CONTACT = 'advisor@adsurgo.org'; // 문의 받는 이메일
 const kinds = ['Single kit','Two-pack','Workshop','Wholesale for my shop'];
 const box = document.getElementById('kinds');
 box.innerHTML = kinds.map((k,i)=>`<input type="radio" name="kind" id="k${i}" value="${k}"${i===1?' checked':''}><label for="k${i}">${k}</label>`).join('');
@@ -338,6 +338,9 @@ document.getElementById('f').addEventListener('submit', e=>{
   ].filter((l,i,a)=>l!==''||(a[i-1]!==''));
   txt.textContent = lines.join('\n');
   to.textContent = CONTACT ? 'Send it to '+CONTACT : 'Our contact email is coming soon.';
+  const mail = document.getElementById('mail');
+  mail.style.display = CONTACT ? '' : 'none';
+  mail.href = 'mailto:'+CONTACT+'?subject='+encodeURIComponent('blah blah blah inquiry: '+kind)+'&body='+encodeURIComponent(txt.textContent);
   out.style.display = 'block';
   out.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
