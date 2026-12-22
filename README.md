@@ -1,5 +1,12 @@
 # blah blah blah
 
-Brand website for the blah blah blah makgeolli brewing kit. Static site (index.html + img/ + howto.mp4), served with GitHub Pages.
+Brand website for the blah blah blah makgeolli brewing kit. Static site, served with GitHub Pages.
 
-To set the inquiry email, edit `CONTACT` near the bottom of index.html.
+- `index.html`: English site (`/`). English only, no Korean text.
+- `ko/index.html`: Korean site (`/ko/`). Korean only, apart from the brand name.
+- `site.css`, `site.js`: shared by both. The page's `lang` picks the inquiry form's wording in `site.js`.
+- `howto.mp4` and `img/poster.jpg` (English), `howto-ko.mp4` and `img/poster-ko.jpg` (Korean).
+
+When a fact changes (recipe, price, kit contents), change it in both pages.
+
+To set the inquiry email, edit `CONTACT` in `site.js`.
