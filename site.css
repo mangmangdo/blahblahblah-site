@@ -17,7 +17,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:18px;white-space:nowrap}
-nav .brand img{height:42px;width:auto;flex:none}
+nav .brand img{height:50px;width:auto;flex:none}
 nav .links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav .links a{text-decoration:none;color:var(--mute);font-size:15px;white-space:nowrap;padding:8px 0}
 nav .links a:hover{color:var(--ink)}
