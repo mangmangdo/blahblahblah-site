@@ -59,7 +59,7 @@ nav .lang:hover{color:var(--ink)}
 .steps-old b{display:block;font-size:18px;margin-bottom:2px}
 .steps-old .done{color:var(--blue);font-size:15px;font-weight:700}
 .steps-old .you{color:var(--pink);font-size:15px;font-weight:700}
-@media(max-width:700px){.steps-old{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.steps-old{gap:8px}.steps-old img{aspect-ratio:1}.steps-old figcaption{padding:10px 8px 12px}.steps-old b{font-size:15px;line-height:1.3}.steps-old :is(.done,.you){display:block;font-size:13px;line-height:1.35}}
 
 /* how */
 .how{background:var(--sky)}
@@ -70,12 +70,12 @@ nav .lang:hover{color:var(--ink)}
 .how-grid img{aspect-ratio:4/3;object-fit:cover;width:100%;border:2px solid var(--line);margin-bottom:14px}
 .how-grid .n{font:900 40px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.05em;margin-bottom:8px}
 @media(max-width:900px){.how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.how-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.how-grid{grid-template-columns:minmax(0,1fr);gap:20px}.how-grid figure{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;grid-template-rows:auto auto 1fr}.how-grid img{grid-row:1/4;aspect-ratio:4/5;margin:0}.how-grid .n{font-size:28px;margin-bottom:4px}.how-grid h3{margin-bottom:4px}.how-grid p{margin:0;font-size:15px;line-height:1.55}}
 .media{display:grid;grid-template-columns:minmax(0,.707fr) minmax(0,.5625fr) minmax(0,.46fr);gap:clamp(16px,2.5vw,32px);align-items:end;margin-top:clamp(48px,7vw,88px)}
 @media(max-width:1000px){.media{grid-template-columns:minmax(0,.707fr) minmax(0,.5625fr)}.media .occasions{grid-column:1/-1}}
 .media img,.media video{width:100%;height:auto;border:2px solid var(--line);background:#000}
 .media video{aspect-ratio:9/16}
-@media(max-width:700px){.media{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.media{grid-template-columns:minmax(0,1fr)}.media .dup{display:none}}
 .occasions{margin:0}
 .occasions h3{line-height:1.15}
 @media(max-width:1000px){.occasions{margin-top:24px}}
@@ -96,7 +96,7 @@ nav .lang:hover{color:var(--ink)}
 .card ul{padding-left:18px;margin:12px 0 20px;color:var(--mute);flex:1}
 .card .btn{width:100%}
 @media(max-width:900px){.shop-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shop-grid>img{grid-column:1/-1;height:260px}}
-@media(max-width:560px){.shop-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.shop-grid{grid-template-columns:minmax(0,1fr)}.shop-grid>img{display:none}}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .facts div{border-top:2px solid var(--line);padding-top:14px}
 .facts b{display:block;margin-bottom:4px}
@@ -140,9 +140,8 @@ nav .lang:hover{color:var(--ink)}
 .inq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
 @media(max-width:820px){.inq{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;gap:14px;background:var(--bg);color:var(--ink);padding:clamp(20px,3vw,32px)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+label[hidden]{display:none}
 input,select,textarea{font:16px Archivo,"Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:0;padding:12px;min-height:46px;width:100%}
 textarea{min-height:110px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
