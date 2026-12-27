@@ -158,6 +158,19 @@ textarea{min-height:110px;resize:vertical}
 #out pre{white-space:pre-wrap;font:14.5px/1.55 "Noto Sans KR",Archivo,sans-serif;margin:0 0 14px;color:var(--ink)}
 .note{font-size:13.5px;color:var(--mute)}
 
+/* 모바일 길이 줄이기: 첫 화면과 같은 선비 포스터, 카드 목록과 같은 구성표, 바로 아래 영상으로 가는 버튼은 넓은 화면에서만 */
+.how-cta{margin-top:24px}
+@media(max-width:760px){
+  section{padding:48px 0}
+  .story .poster,.kit>div:not(.add),.how-head .btn,.card.best .note{display:none}
+  .steps-old{margin-top:20px}
+  .how-cta{width:100%}
+  .card{padding:22px 20px}.card ul{margin:8px 0 14px}
+  .media{margin-top:40px}
+  .exp-cols{gap:10px;margin-top:20px}.exp-cols div{padding:14px 16px}.exp-cols p{margin-bottom:0}
+  .faq summary{padding:16px 0;font-size:17.5px}
+}
+
 footer{background:#111;padding:40px 0 56px;color:#cfcac0;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
 footer .note{color:inherit}
