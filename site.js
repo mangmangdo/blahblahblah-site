@@ -20,10 +20,19 @@ const TEXT = {
 const T = TEXT[document.documentElement.lang] || TEXT.en;
 const box = document.getElementById('kinds');
 box.innerHTML = T.kinds.map((k,i)=>`<input type="radio" name="kind" id="k${i}" value="${k}"${i===1?' checked':''}><label for="k${i}">${k}</label>`).join('');
+// 수량·날짜 칸은 필요한 문의 종류(data-for)를 골랐을 때만 보임
+const fields = document.querySelectorAll('[data-for]');
+const syncFields = () => {
+  const now = document.querySelector('input[name=kind]:checked').id.slice(1);
+  fields.forEach(l => { l.hidden = !l.dataset.for.split(' ').includes(now); });
+};
+box.addEventListener('change', syncFields);
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
   document.getElementById('k'+a.dataset.pick).checked = true;
+  syncFields();
 }));
-const v = id => document.getElementById(id).value.trim();
+syncFields();
+const v = id => { const el = document.getElementById(id); return el.closest('[hidden]') ? '' : el.value.trim(); };
 const out = document.getElementById('out'), txt = document.getElementById('txt'), to = document.getElementById('to');
 document.getElementById('f').addEventListener('submit', e=>{
   e.preventDefault();
@@ -34,7 +43,7 @@ document.getElementById('f').addEventListener('submit', e=>{
     v('qty') ? T.qty+v('qty') : '',
     v('dates') ? T.dates+v('dates') : '',
     v('msg') ? '\n'+v('msg') : '',
-    '', T.thanks, v('name')||T.noName, v('email')
+    '', T.thanks, v('name')||T.noName
   ].filter((l,i,a)=>l!==''||(a[i-1]!==''));
   txt.textContent = lines.join('\n');
   to.textContent = CONTACT ? T.sendTo(CONTACT) : T.noContact;
@@ -42,6 +51,7 @@ document.getElementById('f').addEventListener('submit', e=>{
   mail.style.display = CONTACT ? '' : 'none';
   mail.href = 'mailto:'+CONTACT+'?subject='+encodeURIComponent(T.subject+kind)+'&body='+encodeURIComponent(txt.textContent);
   out.style.display = 'block';
+  if (CONTACT) location.href = mail.href; // 메일 앱을 바로 연다. 안 열리는 브라우저를 위해 아래 글·복사 버튼도 함께 보여 줌
   out.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
 document.getElementById('copy').addEventListener('click', async e=>{

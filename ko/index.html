@@ -39,7 +39,7 @@
   <div class="wrap"><div class="txt">
     <h1>훈수 말고<br><span>흥수.</span></h1>
     <p class="lead">양조장, 한 봉지. 물 1L만 부으세요.<br>48시간 뒤, 내가 빚은 막걸리.</p>
-    <div class="row"><a class="btn" href="#shop">키트 구매</a><a class="btn ghost" href="#experience">체험 신청</a></div>
+    <div class="row"><a class="btn" href="#inquire" data-pick="0">키트 구매 문의</a><a class="btn ghost" href="#video">40초 영상 보기</a></div>
     <div class="tags"><span>세 단계 · 48시간 · 한 봉지</span><span>물만 부으면 돼요</span><span>180g · 가방에 쉽게 들어가요</span><span>전주에서 만들어요</span></div>
   </div>
   <div class="fig"><img src="../img/scholar.webp" width="700" height="1599" alt="갓을 쓰고 흰 도포에 선글라스를 낀 선비 그림"></div></div>
@@ -74,7 +74,7 @@
   </div>
 
   <div class="media">
-    <img src="../img/poster-blue-ko.jpg" width="1000" height="1414" alt="포스터: 양조장, 한 봉지. 갓을 쓰고 선글라스를 낀 선비. 물 1L만 부으세요. 48시간 뒤, 내가 빚은 막걸리. 만 19세 이상, 알코올 도수 약 6도, 180g." loading="lazy">
+    <img class="dup" src="../img/poster-blue-ko.jpg" width="1000" height="1414" alt="포스터: 양조장, 한 봉지. 갓을 쓰고 선글라스를 낀 선비. 물 1L만 부으세요. 48시간 뒤, 내가 빚은 막걸리. 만 19세 이상, 알코올 도수 약 6도, 180g." loading="lazy">
     <video id="video" controls preload="none" playsinline poster="../img/poster-ko.jpg"><source src="../howto-ko.mp4" type="video/mp4"></video>
     <div class="occasions">
       <h3 style="font-size:28px">막걸리 생각나는 날</h3>
@@ -163,24 +163,21 @@
   <div>
     <h2>편하게 물어보세요.<br><span class="blue">이메일로 답장드려요.</span></h2>
     <p>키트 구매, 체험 예약, 매장 납품 문의 다 받아요.</p>
-    <p class="note" style="margin-top:24px">온라인 결제는 아직 열리지 않았어요. 아래 칸을 채우면 보낼 문의 글을 대신 써 드려요.</p>
+    <p class="note" style="margin-top:24px">온라인 결제는 아직 열리지 않았어요. 버튼을 누르면 문의 글이 적힌 메일이 열려요. 보내기만 누르면 돼요.</p>
   </div>
   <form id="f" novalidate>
     <div><div class="note" style="margin-bottom:8px">문의 종류</div>
       <div class="chips" id="kinds"></div></div>
-    <div class="two">
-      <label>이름<input id="name" autocomplete="name" required></label>
-      <label>이메일<input id="email" type="email" autocomplete="email" required></label>
-    </div>
-    <div class="two">
-      <label>수량/인원<input id="qty" inputmode="numeric" placeholder="예: 2"></label>
-      <label>희망 날짜 (체험일 때)<input id="dates" placeholder="예: 3월 10일, 서울"></label>
-    </div>
-    <label>문의 내용<textarea id="msg" placeholder="더 알려 주실 내용이 있으면 적어 주세요"></textarea></label>
-    <button class="btn" type="submit">문의 글 만들기</button>
+    <label>이름<input id="name" autocomplete="name"></label>
+    <!-- 체험·매장 납품을 고를 때만 보이는 칸 (site.js) -->
+    <label data-for="2 3" hidden>수량/인원<input id="qty" inputmode="numeric" placeholder="예: 2"></label>
+    <label data-for="2" hidden>희망 날짜<input id="dates" placeholder="예: 3월 10일, 서울"></label>
+    <label>문의 내용 (선택)<textarea id="msg" placeholder="더 알려 주실 내용이 있으면 적어 주세요"></textarea></label>
+    <button class="btn" type="submit">메일로 문의하기</button>
     <div id="out" aria-live="polite">
+      <p class="note">메일이 안 열렸다면 아래 글을 복사해서 보내 주세요.</p>
       <pre id="txt"></pre>
-      <div class="row"><a class="btn" id="mail" href="#">메일 보내기</a><button class="btn ghost" type="button" id="copy">내용 복사</button><span class="note" id="to" style="align-self:center"></span></div>
+      <div class="row"><a class="btn" id="mail" href="#">메일 다시 열기</a><button class="btn ghost" type="button" id="copy">내용 복사</button><span class="note" id="to" style="align-self:center"></span></div>
     </div>
   </form>
 </div></section>
