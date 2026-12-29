@@ -31,6 +31,11 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   document.getElementById('k'+a.dataset.pick).checked = true;
   syncFields();
 }));
+// 숙소·가게 사장님용 페이지(host/)에서 ?for=shop#inquire 로 오면 '매장 납품'을 미리 골라 둔다
+if (new URLSearchParams(location.search).get('for') === 'shop') {
+  document.getElementById('k3').checked = true;
+  addEventListener('load', () => document.getElementById('inquire').scrollIntoView({behavior:'instant'})); // 위쪽 사진이 늦게 떠서 밀린 자리를 다시 맞춤
+}
 syncFields();
 const v = id => { const el = document.getElementById(id); return el.closest('[hidden]') ? '' : el.value.trim(); };
 const out = document.getElementById('out'), txt = document.getElementById('txt'), to = document.getElementById('to');
