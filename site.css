@@ -119,6 +119,10 @@ nav .lang:hover{color:var(--ink)}
 .exp .pink{color:inherit}
 .exp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .exp-cols div{background:var(--bg);color:var(--ink);padding:22px}
+.exp-cols .now{background:var(--lime)}
+.exp-cols .btn{width:100%;margin-top:14px}
+.exp-cols .now .btn:hover{background:#fff}
+.exp-cols .ask{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
 .exp-cols .soon{color:#077040;font-weight:700;font-size:14px;margin:0 0 6px}
 @media(max-width:820px){.exp-cols{grid-template-columns:minmax(0,1fr)}}
 
