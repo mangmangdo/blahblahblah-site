@@ -165,26 +165,28 @@
 <section id="inquire"><div class="wrap inq">
   <div>
     <h2>Say hi.<br><span class="blue">We'll brew up a reply.</span></h2>
-    <div class="dm">
-      <p><b>Came from Instagram?</b><br>Just send a DM with "one kit" or "two-pack". No form, no email.</p>
-      <a class="btn" href="https://www.instagram.com/__blah_x3/" target="_blank" rel="noopener">Ask on Instagram</a>
-    </div>
     <p>Want a kit, a workshop spot, or kits for your shop or hotel? Tell us a little and we'll get back to you.</p>
-    <p class="note" style="margin-top:24px">Online checkout isn't open yet. The button opens an email with your inquiry already written. Just hit send.</p>
+    <p class="note">Online checkout isn't open yet. Send an Instagram DM or an email, whichever is easier.</p>
   </div>
   <form id="f" novalidate>
     <div><div class="note" style="margin-bottom:8px">I'm interested in</div>
       <div class="chips" id="kinds"></div></div>
-    <label>Name<input id="name" autocomplete="name"></label>
     <!-- Shown only for Workshop and Wholesale (site.js) -->
+    <label data-for="2 3" hidden>Name<input id="name" autocomplete="name"></label>
     <label data-for="2 3" hidden>Quantity or group size<input id="qty" inputmode="numeric" placeholder="e.g. 2"></label>
     <label data-for="2" hidden>When are you in Korea?<input id="dates" placeholder="e.g. Mar 10 to 17, Seoul"></label>
     <label>Message (optional)<textarea id="msg" placeholder="Anything else we should know?"></textarea></label>
-    <button class="btn" type="submit">Email my inquiry</button>
+    <!-- Copies the inquiry and opens the DM thread (site.js). ig.me is Instagram's own DM link -->
+    <div class="send">
+      <a class="btn" id="dm" href="https://ig.me/m/__blah_x3" target="_blank" rel="noopener">Ask by Instagram DM</a>
+      <button class="btn ghost" type="submit">Email instead</button>
+      <p class="note">The DM button copies your inquiry. Paste it in the chat and hit send.</p>
+    </div>
     <div id="out" aria-live="polite">
-      <p class="note">Email didn't open? Copy this and send it to us.</p>
+      <p class="note" id="outmsg"></p>
       <pre id="txt"></pre>
-      <div class="row"><a class="btn" id="mail" href="#">Open email again</a><button class="btn ghost" type="button" id="copy">Copy message</button><span class="note" id="to" style="align-self:center"></span></div>
+      <p class="note" data-by="dm">DM didn't open? Go to <a href="https://www.instagram.com/__blah_x3/" target="_blank" rel="noopener">@__blah_x3</a> and tap Message.</p>
+      <div class="row"><a class="btn" id="mail" data-by="mail" href="#">Open email again</a><button class="btn ghost" type="button" id="copy">Copy message</button><span class="note" id="to" data-by="mail" style="align-self:center"></span></div>
     </div>
   </form>
 </div></section>
