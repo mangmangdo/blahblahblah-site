@@ -18,7 +18,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1{font-size:30px;line-height:1.25;letter-spacing:-.02em}
 p{font-size:17px;margin:8px 0 16px}
 video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#111}
-.next{display:block;margin-top:16px;padding:15px;border-radius:12px;background:#fff;color:#111;font-weight:700;text-align:center;text-decoration:none;font-size:17px}
+.next{display:block;padding:15px;border-radius:12px;background:#fff;color:#111;font-weight:700;text-align:center;text-decoration:none;font-size:17px}
+video+.facts{margin-top:16px}
+.facts{list-style:none;padding:6px 16px;margin-bottom:16px;border-radius:12px;background:#f3f1ec;color:#111}
+.facts li{padding:10px 0;font-size:16px}.facts li+li{border-top:1px solid #d6d3cb}.facts b{display:block}
+#q{margin-bottom:16px}
 .more{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;color:#fff;font-weight:700}
 small{display:block;margin-top:20px;font-size:14px}
 small a{color:#fff}
@@ -28,15 +32,20 @@ small a{color:#fff}
 <div class="top"><img src="../img/logo.svg" alt="blah blah blah"><button type="button" id="lang" lang="en">English</button></div>
 <h1 id="h">프런트에 놓아 보세요.</h1>
 <p id="p">물만 부으면 되는 막걸리 키트. 41초 영상입니다.</p>
-<video id="v" controls playsinline preload="metadata" poster="poster-ko.jpg" src="host-ko.mp4"></video>
+<!-- 문의 버튼은 영상보다 위에: 세로 영상이 휴대폰 화면을 다 차지해서, 아래에만 두면 첫 화면에 안 보인다 -->
 <a class="next" id="q" href="../ko/?for=shop#inquire">납품 문의하기</a>
+<video id="v" controls playsinline preload="metadata" poster="poster-ko.jpg" src="host-ko.mp4"></video>
+<ul class="facts" id="f"></ul>
+<a class="next" id="q2" href="../ko/?for=shop#inquire">납품 문의하기</a>
 <a class="more" id="n" href="../ko/#video">만드는 법 영상 보기 (40초)</a>
 <small><span id="s">만 19세 이상 · 음주운전 금지</span><br><a href="mailto:advisor@adsurgo.org">advisor@adsurgo.org</a></small>
 </main>
 <script>
-const T={ko:['프런트에 놓아 보세요.','물만 부으면 되는 막걸리 키트. 41초 영상입니다.','만드는 법 영상 보기 (40초)','만 19세 이상 · 음주운전 금지','English','../ko/#video','납품 문의하기','../ko/?for=shop#inquire'],
-en:['Front desk real estate.','A makgeolli kit. Just add water. 41-second video.','Watch how to make it (40 sec)','Adults 19+ only (KR) · Don’t drink and drive','한국어','../#video','Ask about wholesale','../?for=shop#inquire']};
+const T={ko:['프런트에 놓아 보세요.','물만 부으면 되는 막걸리 키트. 41초 영상입니다.','만드는 법 영상 보기 (40초)','만 19세 이상 · 음주운전 금지','English','../ko/#video','납품 문의하기','../ko/?for=shop#inquire',
+[['설명은 키트가 해요','영문·국문 레시피 카드와 사용법 영상 QR이 들어 있어요.'],['자리를 적게 차지해요','180g짜리 납작한 봉지예요.'],['손님은 물만 준비해요','생수 1L를 봉지에 바로 부어요. 병은 필요 없어요.']]],
+en:['Front desk real estate.','A makgeolli kit. Just add water. 41-second video.','Watch how to make it (40 sec)','Adults 19+ only (KR) · Don’t drink and drive','한국어','../#video','Ask about wholesale','../?for=shop#inquire',
+[['The kit does the explaining','Recipe cards in English and Korean, plus a QR to the how-to video.'],['Takes up little space','A flat 180 g (6.3 oz) pouch.'],['Guests only need water','1 L (34 fl oz) goes straight into the pouch. No bottle needed.']]]};
 const $=i=>document.getElementById(i);let l='ko';
-function set(x){l=x;const t=T[l];document.documentElement.lang=l;$('h').textContent=t[0];$('p').textContent=t[1];$('n').textContent=t[2];$('n').href=t[5];$('q').textContent=t[6];$('q').href=t[7];$('s').textContent=t[3];$('lang').textContent=t[4];$('lang').lang=l==='ko'?'en':'ko';$('v').poster=`poster-${l}.jpg`;$('v').src=`host-${l}.mp4`}
-$('lang').onclick=()=>set(l==='ko'?'en':'ko');if(location.hash==='#en')set('en');
+function set(x){l=x;const t=T[l];document.documentElement.lang=l;$('h').textContent=t[0];$('p').textContent=t[1];$('n').textContent=t[2];$('n').href=t[5];for(const i of ['q','q2']){$(i).textContent=t[6];$(i).href=t[7]}$('f').innerHTML=t[8].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');$('s').textContent=t[3];$('lang').textContent=t[4];$('lang').lang=l==='ko'?'en':'ko';$('v').poster=`poster-${l}.jpg`;$('v').src=`host-${l}.mp4`}
+$('lang').onclick=()=>set(l==='ko'?'en':'ko');set(location.hash==='#en'?'en':'ko');
 </script></body></html>
