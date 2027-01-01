@@ -96,6 +96,13 @@ nav .lang:hover{color:var(--ink)}
 .card ul{padding-left:18px;margin:12px 0 20px;color:var(--mute);flex:1}
 .card .btn{width:100%}
 @media(max-width:900px){.shop-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shop-grid>img{grid-column:1/-1;height:260px}}
+/* 가격이 정해지기 전의 카드 하나짜리 상품 구역 */
+.shop-grid .notify{grid-column:span 2}
+.notify ul{flex:none}
+.notify .next{border-top:2px solid var(--line);padding-top:16px;margin-bottom:16px}
+.notify ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.card.notify p.note{display:block;margin:6px 0 0}
+@media(max-width:560px){.shop-grid .notify{grid-column:auto}}
 @media(max-width:560px){.shop-grid{grid-template-columns:minmax(0,1fr)}.shop-grid>img{display:none}}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .facts div{border-top:2px solid var(--line);padding-top:14px}

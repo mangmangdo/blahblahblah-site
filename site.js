@@ -26,14 +26,24 @@ const syncFields = () => {
   const now = document.querySelector('input[name=kind]:checked').id.slice(1);
   fields.forEach(l => { l.hidden = !l.dataset.for.split(' ').includes(now); });
 };
-box.addEventListener('change', syncFields);
+// 키트(1팩·2팩)를 고르면 '가격이 정해지면 알려 주세요' 글을 미리 적어 둔다. 손님이 쓰거나 고친 글은 건드리지 않는다
+const NOTIFY = document.documentElement.lang === 'ko' ? '가격과 주문 방법이 정해지면 알려 주세요.' : "Please let me know the price and how to order once they're set.";
+const syncNote = () => {
+  const m = document.getElementById('msg');
+  const kit = ['k0','k1'].includes(document.querySelector('input[name=kind]:checked').id);
+  if (kit && !m.value.trim()) m.value = NOTIFY;
+  else if (!kit && m.value === NOTIFY) m.value = '';
+};
+box.addEventListener('change', () => { syncFields(); syncNote(); });
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
   document.getElementById('k'+a.dataset.pick).checked = true;
-  syncFields();
+  syncFields(); syncNote();
 }));
+syncNote();
 // 숙소·가게 사장님용 페이지(host/)에서 ?for=shop#inquire 로 오면 '매장 납품'을 미리 골라 둔다
 if (new URLSearchParams(location.search).get('for') === 'shop') {
   document.getElementById('k3').checked = true;
+  syncNote();
   addEventListener('load', () => document.getElementById('inquire').scrollIntoView({behavior:'instant'})); // 위쪽 사진이 늦게 떠서 밀린 자리를 다시 맞춤
 }
 syncFields();
